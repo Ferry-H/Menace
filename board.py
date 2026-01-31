@@ -87,7 +87,6 @@ def _get_minimal_rotation(state):
 
 
 # return the state with a specific cell changed to value
-# TODO: make it so you could call board[x, y] = value to a get a new board with that change
 def _state_set_cell(state, coordinate, value):
     new_state = deepcopy(state)
     new_state[coordinate[0]][coordinate[1]] = value
@@ -119,8 +118,13 @@ class Board(object):
         else:
             self.state = state
 
+    def __getitem__(self, coordinate):
+        return self.state[coordinate[0]][coordinate[1]]
+
+    def __setitem__(self, coordinate, value):
+        self.state[coordinate[0]][coordinate[1]] = value
+
     # Get the value of a cell
-    # TODO: make it so you can call board[x, y] instead of board.cell(x,y)
     def cell(self, coordinate):
         return self.state[coordinate[0]][coordinate[1]]
 
